@@ -8,25 +8,19 @@ export function useProgressTracking() {
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null)
 
   const updateProgressStep = (stepId: string, status: 'active' | 'completed') => {
-    console.log(`🔄 Frontend: Updating step ${stepId} to ${status}`)
     setProgressSteps(prev => prev.map(step => 
       step.id === stepId ? { ...step, status } : step
     ))
   }
 
   const pollProgress = async (sessionId: string) => {
-    console.log(`📡 Polling progress for session: ${sessionId}`)
-    
     try {
       const response = await fetch(`/api/upload?sessionId=${sessionId}`)
-      console.log(`📡 Response status: ${response.status}`)
       
       if (response.ok) {
         const progress = await response.json()
-        console.log(`📡 Progress received:`, progress)
-        
+          
         const frontendStepId = mapServerStepToFrontend(progress.step)
-        console.log(`📡 Mapped step: ${progress.step} -> ${frontendStepId}`)
         
         if (progress.status === 'completed') {
           updateProgressStep(frontendStepId, 'completed')
@@ -50,20 +44,18 @@ export function useProgressTracking() {
         const isFinished = progress.step === 'report' && progress.status === 'completed'
         const shouldContinue = progress.status !== 'error' && !isFinished
         
-        console.log(`📡 Should continue polling: ${shouldContinue} (step: ${progress.step}, status: ${progress.status})`)
-        
         if (shouldContinue) {
           setTimeout(() => pollProgress(sessionId), 1000)
-        } else {
-          console.log(`📡 Polling stopped`)
+        } else if (!isFinished) {
+          // Only throw error if it's not finished AND not continuing (meaning it errored)
+          throw new Error('Analysis failed. Please try again.')
         }
+        // If isFinished is true, just stop polling - don't throw an error
       } else {
-        console.error(`📡 Response not ok: ${response.status}`)
         const errorText = await response.text()
-        console.error(`📡 Error response:`, errorText)
+        throw new Error(errorText)
       }
-    } catch (error) {
-      console.error('📡 Error polling progress:', error)
+    } catch {
       setTimeout(() => pollProgress(sessionId), 2000)
     }
   }

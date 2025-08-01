@@ -1,4 +1,4 @@
-import { CheckCircle, Clock } from 'lucide-react'
+import { CheckCircle, Clock, Loader } from 'lucide-react'
 import { RecommendationType, SkillLevel, ProgressStatus } from '../types/evaluation'
 
 export const getRecommendationColor = (recommendation: RecommendationType): string => {
@@ -24,7 +24,7 @@ export const getSkillLevelColor = (level: SkillLevel): string => {
 export const getStepIcon = (status: ProgressStatus) => {
   switch (status) {
     case 'completed': return <CheckCircle className="w-5 h-5 text-green-500" />
-    case 'active': return <div className="w-5 h-5 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+    case 'active': return <Loader className="w-5 h-5 text-indigo-500 animate-spin" />
     default: return <Clock className="w-5 h-5 text-gray-400" />
   }
 }

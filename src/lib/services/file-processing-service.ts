@@ -13,7 +13,6 @@ export async function processFiles(
   let tempFilePath: string | null = null;
   
     try {
-      console.log(`📄 Processing file: ${file.name}...`);
       const buffer = Buffer.from(file.base64Data, 'base64');
 
       if(buffer.length > MAX_FILE_SIZE) {
@@ -66,11 +65,10 @@ export async function processFiles(
         )
       }
 
-      console.log(`✅ Successfully processed ${file.name}`)
+  
       return `\n--- Content of ${file.name} ---\n${parsedText.trim()}\n\n`
       
     } catch (error) {
-      console.error(`❌ Error processing file ${file.name}:`, error)
     
     if (error instanceof Error && 'code' in error) {
       const fileError = error as FileProcessingError
@@ -88,9 +86,8 @@ export async function processFiles(
       if (tempFilePath) {
         try {
           await fs.unlink(tempFilePath)
-          console.log(`🧹 Cleaned up temporary file: ${tempFilePath}`)
-        } catch (cleanupError) {
-          console.warn(`⚠️ Failed to clean up temporary file ${tempFilePath}:`, cleanupError)
+        } catch {
+          throw new Error('Failed to clean up temporary file')
         }
       }
     }

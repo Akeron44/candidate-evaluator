@@ -1,6 +1,5 @@
 export class EvaluationAPI {
     static async submitEvaluation(data: FormData, sessionId: string) {
-      // try {
         const response = await fetch('/api/upload', {
           method: 'POST',
           headers: { 'x-session-id': sessionId },
@@ -13,10 +12,6 @@ export class EvaluationAPI {
         }
         
         return response.json()
-        
-      // } catch (error) {
-      //   console.error('❌ Evaluation Error:', error)
-      //   throw error
-      // }
+    
     }
   }

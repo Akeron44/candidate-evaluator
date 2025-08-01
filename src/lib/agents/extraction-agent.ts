@@ -1,4 +1,3 @@
-
 import { FileProcessorTool } from '../tools/file-processor-tool';
 import { BaseAgent } from './base-agent'
 
@@ -64,7 +63,6 @@ export class ExtractionAgent extends BaseAgent {
     file: { name: string; base64Data: string }, 
     progressCallback?: (step: string, status: 'active' | 'completed', message: string) => void
   ): Promise<CandidateData> {
-    console.log('🤖🦷 Extraction Agent: Processing candidate data...')
 
     if (progressCallback) {
       progressCallback('file-processing', 'active', `Converting ${file.name} to text...`)
@@ -160,10 +158,8 @@ BE PRECISE: If information is not explicitly stated, mark it as such rather than
         .trim()
       
       const parsed = JSON.parse(cleanedContent)
-      console.log('✅ Extraction Agent: Successfully extracted data')
       return parsed
-    } catch (error) {
-      console.error('❌ Extraction agent JSON parse error:', error)
+    } catch {
       return {
         totalExperience: {
           years: 0,

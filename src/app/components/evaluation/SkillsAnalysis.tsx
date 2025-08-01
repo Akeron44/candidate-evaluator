@@ -7,6 +7,16 @@ interface SkillsAnalysisProps {
 }
 
 export function SkillsAnalysis({ skillGaps }: SkillsAnalysisProps) {
+  const sortedSkillGaps = [...skillGaps].sort((a, b) => {
+    const getPriority = (gap: typeof a) => {
+      if (gap.required && gap.candidateLevel === 'meets-requirement') return 1
+      if (gap.required) return 2
+      return 3
+    }
+    
+    return getPriority(a) - getPriority(b)
+  })
+  
   return (
     <div className="bg-white/70 backdrop-blur-xl shadow-2xl border border-white/20 p-6 rounded-3xl">
       <div className="flex items-center space-x-3 mb-4">
@@ -17,7 +27,7 @@ export function SkillsAnalysis({ skillGaps }: SkillsAnalysisProps) {
       </div>
       
       <div className="space-y-4">
-        {skillGaps.map((gap, index) => (
+        {sortedSkillGaps.map((gap, index) => (
           <div key={index} className="border border-gray-200 rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="font-semibold text-gray-800">{gap.skill}</span>

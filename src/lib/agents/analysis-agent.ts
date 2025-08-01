@@ -52,7 +52,6 @@ export interface AnalysisResult {
 
 export class AnalysisAgent extends BaseAgent {
   async execute(candidateData: CandidateData, jobRequirements: string): Promise<AnalysisResult> {
-    console.log('🤖🧠 Analysis Agent: Analyzing fit against requirements...')
     
     const response = await this.openai.chat.completions.create({
       model: 'gpt-4o',
@@ -159,10 +158,8 @@ Provide specific, actionable insights that help HR make better hiring decisions.
         .trim()
       
       const parsed = JSON.parse(cleanedContent)
-      console.log('✅ Analysis Agent: Successfully analyzed candidate')
       return parsed
-    } catch (error) {
-      console.error('❌ Analysis agent JSON parse error:', error)
+    } catch {
       return {
         candidateStrengths: {
           technicalSkills: [],

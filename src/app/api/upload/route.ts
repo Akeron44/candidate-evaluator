@@ -54,8 +54,6 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    console.log(`📊 Analyzing candidate CV: ${cv.name} (${(cv.size / 1024).toFixed(1)}KB)`)
-
     // Extraction phase
     await updateProgress('file-processing', 'active', `Converting ${cv.name} to text...`)
     
@@ -99,7 +97,6 @@ export async function POST(req: NextRequest) {
     })
     
   } catch (error) {
-    console.error('❌ Evaluation Error:', error)
     await updateProgress('error', 'error', 'Analysis failed. Please try again.')
     
     if (error instanceof Error) {
