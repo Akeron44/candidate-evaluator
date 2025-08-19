@@ -68,7 +68,7 @@ export class ExtractionAgent extends BaseAgent {
       progressCallback('file-processing', 'active', `Converting ${file.name} to text...`)
     }
 
-    const documentsText = await this.useTool('file_processor', file)
+    const documentsText = await this.useTool('file_processor', file);
     
     if (progressCallback) {
       progressCallback('file-processing', 'completed', 'File conversion completed')
